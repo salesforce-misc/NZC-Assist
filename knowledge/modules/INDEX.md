@@ -19,5 +19,6 @@ Foundation & Licensing (journey row 1), Permissions & Access (row 2), and the Da
 | [`scope3-travel/`](./scope3-travel/README.md) | 12 | 12-13 |
 | [`annual-inventory/`](./annual-inventory/README.md) | 13 | 11 |
 | [`footprint-calc/`](./footprint-calc/README.md) | 14 | 14 |
+| [`forecasting/`](./forecasting/README.md) | 15 | 15b |
 
-11 module folders. Each is a stub README pointing back to `JOURNEY_MAP.md` and the Developer Guide. Rows 15 (targets/forecast/credits/ESG) and 16 (testing & go-live) are not modules in this sense — row 15 is out of v1 scope, and row 16 is the `nzc-testing-validation` skill + `nzc-sdet` agent.
+12 module folders. Each is a stub README pointing back to `JOURNEY_MAP.md` and the Developer Guide. Row 15 is partly covered: forecasting is module 15b above; targets/credits/ESG beyond that remain out of v1 scope. Row 16 (testing & go-live) is not a module in this sense — it is the `nzc-testing-validation` skill + `nzc-sdet` agent.

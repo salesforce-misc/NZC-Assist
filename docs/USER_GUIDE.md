@@ -111,6 +111,8 @@ Commands are explicit actions you invoke by typing a slash command in Claude Cod
 | `/nzc:calculate-footprints` | Calculate/load carbon footprints linked to the annual inventory |
 | `/nzc:docs` | Quick-access links to official Net Zero Cloud documentation |
 
+**Emissions Forecasting:** `/nzc:setup-forecasting` sets up Carbon Emissions Forecasting (PSLs, opt-in settings flags, forecast set, DPE copies, prerequisite data), then validate with `/nzc:audit forecasting`. The Initialize/Calculate DPE jobs are run from Setup. The two settings flags are one-way, so use a non-production org first.
+
 **Disclosure & Compliance Hub:** `/nzc:setup-dch` sets up DCH (OmniStudio/DocGen foundation plus GRI, ESRS, CDP, SASB), `/nzc:setup-dch-framework` sets up one framework, and `/nzc:dch-status` reports what is installed. Build a suitable scratch org with `create_scratch_org` and `definitionFile: "dch"`. Package installs are hard to reverse — use a non-production org.
 
 ### Agents (Persona-Driven Assistants)

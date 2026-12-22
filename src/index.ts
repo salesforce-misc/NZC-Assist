@@ -435,11 +435,11 @@ const tools: Tool[] = [
   // ───────── Validation tools ─────────
   {
     name: "audit_nzc_config",
-    description: "Run validation rules against the connected org. Groups: foundation | reference-data | data-integrity | all.",
+    description: "Run validation rules against the connected org. Groups: foundation | reference-data | data-integrity | forecasting | all.",
     inputSchema: {
       type: "object",
       properties: {
-        group: { type: "string", description: "Rule group to filter to (foundation | reference-data | data-integrity). Omit or pass \"all\" to run every rule." },
+        group: { type: "string", description: "Rule group to filter to (foundation | reference-data | data-integrity | forecasting). Omit or pass \"all\" to run every rule." },
       },
     },
   },

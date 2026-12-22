@@ -1,0 +1,110 @@
+# Emissions Forecasting rules. Names verified read-only against a live NZC org
+# (2026-12-21). Year-dependent checks (previous-year inventory, metrics) live in
+# commands/setup-forecasting.md, not here.
+---
+id: forecast-fact-object-exists
+group: forecasting
+description: EmissionsForecastFact is describable (forecasting is available in the org)
+severity: error
+check:
+  type: sobject-exists
+  sobject: EmissionsForecastFact
+remediation: Forecasting objects ship with the NZC license; confirm licensing via /nzc:status
+docs: skills/nzc-emissions-forecasting/SKILL.md
+---
+id: forecast-setting-enabled
+group: forecasting
+description: The Manage Carbon Emissions Forecast settings flag is enabled
+severity: error
+check:
+  type: industries-setting
+  flag: enableSCEmssnsForecasting
+remediation: Run /nzc:setup-forecasting (deploys metadata/settings-forecasting/; one-way flag)
+docs: skills/nzc-emissions-forecasting/SKILL.md
+---
+id: forecast-target-setting-enabled
+group: forecasting
+description: The Manage Emissions Target settings flag is enabled
+severity: warning
+check:
+  type: industries-setting
+  flag: enableSCTargetSetting
+remediation: Run /nzc:setup-forecasting (deploys metadata/settings-forecasting/; one-way flag)
+docs: skills/nzc-emissions-forecasting/SKILL.md
+---
+id: forecast-activities-seeded
+group: forecasting
+description: EmissionsActivity has seeded activities
+severity: error
+check:
+  type: soql
+  query: SELECT COUNT() FROM EmissionsActivity
+  expect: { operator: '>', value: 0 }
+remediation: Activities are seeded when forecasting is enabled; re-check the settings flag
+docs: skills/nzc-emissions-forecasting/SKILL.md
+---
+id: forecast-set-active
+group: forecasting
+description: An active forecast set uses EmissionsForecastFact
+severity: error
+check:
+  type: soql
+  query: SELECT COUNT() FROM AdvAccountForecastSet WHERE Status = 'Active' AND ForecastFactObjectName = 'EmissionsForecastFact'
+  expect: { operator: '>=', value: 1 }
+remediation: Setup > Advanced Account Forecasting, activate "Sample Emissions Forecast Set"
+docs: skills/nzc-emissions-forecasting/SKILL.md
+---
+id: forecast-partner-active
+group: forecasting
+description: Exactly one active forecast set partner exists (Initialize succeeded)
+severity: warning
+check:
+  type: soql
+  query: SELECT COUNT() FROM AdvAcctForecastSetPartner WHERE Status = 'Active'
+  expect: { operator: '=', value: 1 }
+remediation: Run the Initialize then Calculate DPE jobs for one account (see /nzc:setup-forecasting)
+docs: skills/nzc-emissions-forecasting/SKILL.md
+---
+id: forecast-dpe-initialize-copy
+group: forecasting
+description: A copy of the Initialize Emissions Forecast DPE definition exists
+severity: warning
+check:
+  type: soql
+  query: SELECT COUNT() FROM BatchCalcJobDefinition WHERE ProcessType = 'NetZero' AND IsTemplate = false AND MasterLabel LIKE '%Initialize Emissions Forecast%'
+  expect: { operator: '>=', value: 1 }
+remediation: Copy and activate the Initialize Emissions Forecasts DPE template in Workflow Services
+docs: skills/nzc-emissions-forecasting/SKILL.md
+---
+id: forecast-dpe-calculate-copy
+group: forecasting
+description: A copy of the Calculate Emissions Forecast DPE definition exists
+severity: warning
+check:
+  type: soql
+  query: SELECT COUNT() FROM BatchCalcJobDefinition WHERE ProcessType = 'NetZero' AND IsTemplate = false AND MasterLabel LIKE '%Calculate Emissions Forecast%'
+  expect: { operator: '>=', value: 1 }
+remediation: Copy and activate the Calculate Emissions Forecasts DPE template in Workflow Services
+docs: skills/nzc-emissions-forecasting/SKILL.md
+---
+id: forecast-aaf-psl-assigned
+group: forecasting
+description: Users who work with forecasts have the Advanced Account Forecasting PSL
+severity: warning
+check:
+  type: psl-license-assignment
+  psl: ManufacturingAdvancedAccountForecastPsl
+  target: all-active-users
+remediation: Assign via /nzc:setup-forecasting
+docs: skills/nzc-emissions-forecasting/SKILL.md
+---
+id: forecast-data-pipelines-psl-assigned
+group: forecasting
+description: Users who run forecast jobs have the Data Pipelines Base User PSL
+severity: warning
+check:
+  type: psl-license-assignment
+  psl: SonicEmbeddedStorePsl
+  target: all-active-users
+remediation: Assign via /nzc:setup-forecasting (seat-limited; DeveloperName differs from the label)
+docs: skills/nzc-emissions-forecasting/SKILL.md

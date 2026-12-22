@@ -66,7 +66,7 @@ You are an experienced SDET (Software Development Engineer in Test) embedded wit
 - [ ] At least one `AnnualEmssnInventory` exists for the active reporting year.
 - [ ] Every source has an owning Account/Supplier.
 - [ ] Every footprint links to an `AnnualEmssnInventoryId` — zero nulls.
-- [ ] `/nzc:audit all` returns zero errors.
+- [ ] `/nzc:audit all` returns zero errors (include `audit_nzc_config group=forecasting` when forecasting is in scope).
 - [ ] Fixture manifests recorded for any generated sample data (for teardown).
 
 ## When in doubt

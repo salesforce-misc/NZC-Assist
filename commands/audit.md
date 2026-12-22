@@ -10,7 +10,7 @@ $ARGUMENTS
 
 ## Steps
 
-1. If a group was provided in arguments (`foundation`, `reference-data`, `data-integrity`, or `all`) → run that group. Otherwise call `list_validation_groups` and ask, or default to `all`.
+1. If a group was provided in arguments (`foundation`, `reference-data`, `data-integrity`, `forecasting`, or `all`) → run that group. Otherwise call `list_validation_groups` and ask, or default to `all`.
 2. Call `audit_nzc_config` with the chosen group(s).
 3. Render results grouped by severity: errors first, then warnings, then info/passed.
 4. For each failed rule, show its `remediation` text and `docs` pointer if present in the rule definition — don't paraphrase around a missing remediation, just say none is defined and route to `/nzc:help` or `nzc-troubleshoot`.

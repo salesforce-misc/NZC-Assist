@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<IndustriesSettings xmlns="http://soap.sforce.com/2006/04/metadata">
+    <!--
+      Opt-in manifest, deployed ONLY by /nzc:setup-forecasting after an explicit
+      confirm. Deliberately separate from metadata/settings/ (the default
+      /nzc:enable-net-zero deploy). Both flags are one-way once on. Field names
+      confirmed by retrieving Industries settings from a live NZC org.
+    -->
+    <enableSCEmssnsForecasting>true</enableSCEmssnsForecasting>
+    <enableSCTargetSetting>true</enableSCTargetSetting>
+</IndustriesSettings>

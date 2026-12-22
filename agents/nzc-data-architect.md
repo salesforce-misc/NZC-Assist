@@ -53,6 +53,10 @@ For each transactional tier:
 - `load_reference_data` / `scaffold_sample_data` / `calculate_footprints`
 - `audit_nzc_config` / `diagnose_nzc_issue`
 
+## Forecasting
+
+For `EmissionsForecastFact` / forecast-set design, previous-year inventory linkage and the Forecasting Grid, use the `nzc-emissions-forecasting` skill and `/nzc:setup-forecasting`.
+
 ## Performance / scaling considerations
 
 - Tiers at 200+ rows (air travel ~400, hotel ~345, rental ~277, procurement items ~202) need Bulk API 2.0 (`bulk_upsert_records`), not tree import — tree import reliably handles roughly 200 rows per file before it gets unwieldy.

@@ -8,6 +8,10 @@ This directory holds curated links into the official, publicly-hosted Net Zero C
   - This is the root of the standard-objects reference used throughout `JOURNEY_MAP.md`, `knowledge/data-model.md`, and the `skills/nzc-*` object catalogs.
   - The Developer Guide's own table of contents (left nav on that page) is the authoritative index into per-object and per-domain pages (emission factors, footprints, annual inventory, settings, etc.).
 
+## Emissions forecasting
+
+- Calculate Emissions Forecasts — https://developer.salesforce.com/docs/atlas.en-us.netzero_cloud_dev_guide.meta/netzero_cloud_dev_guide/netzero_calc_emissions_forecasts.htm
+
 ## Adding more links
 
 As `knowledge/modules/*` and the `skills/nzc-*/SKILL.md` files are authored (M3), add the **specific** Developer Guide / Help page for each domain here once it has actually been opened and confirmed, in this form:

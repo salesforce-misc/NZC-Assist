@@ -23,6 +23,8 @@ description: Annual Emissions Inventory construction — the umbrella container 
 - Multi-year reporting means multiple `AnnualEmssnInventory` records — don't assume a single "current" one; confirm which fiscal year a given footprint should link to before creating it.
 - A footprint created with the wrong `AnnualEmssnInventoryId` (e.g., last year's inventory instead of this year's) passes the "non-null" check but is still wrong — non-null is necessary, not sufficient. When in doubt, confirm the fiscal year explicitly with the user.
 
+- Emissions Forecasting reads the **previous** year's inventory as its "actual" baseline; a missing previous-year inventory leaves the forecast empty (see `nzc-emissions-forecasting`).
+
 ## Tools to use
 
 `run_soql` · `create_record` / `bulk_upsert_records` · `describe_sobject`

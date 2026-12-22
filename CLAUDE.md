@@ -85,6 +85,7 @@ See **`JOURNEY_MAP.md`** for the canonical 16-row journey map and 15-step depend
 | `nzc-troubleshoot` | Diagnoses and resolves Net Zero Cloud configuration and data issues |
 | `nzc-dch` | Disclosure & Compliance Hub setup — OmniStudio/DocGen foundation and the GRI, ESRS, CDP and SASB disclosure frameworks |
 | `nzc-scratch-org` | Creating/tearing down disposable, pre-licensed scratch orgs for safe non-production testing |
+| `nzc-emissions-forecasting` | Emissions Forecasting — Advanced Account Forecasting + DPE setup, forecast formulas, Forecasting Grid, carbon credits, troubleshooting |
 | `salesforce-query` | Helps construct and execute SOQL queries |
 
 ### Commands (User-invoked with `/nzc:command`)
@@ -93,6 +94,7 @@ See **`JOURNEY_MAP.md`** for the canonical 16-row journey map and 15-step depend
 |---------|-------------|
 | `/nzc:setup-plugin` | Check plugin status and connect to a Salesforce org |
 | `/nzc:setup-dch` | **DCH** — set up Disclosure & Compliance Hub (foundation + GRI/ESRS/CDP/SASB) |
+| `/nzc:setup-forecasting` | **Forecasting** — wizard for PSLs, opt-in forecast settings flags, forecast set, DPE copies and prerequisite data |
 | `/nzc:dch-status` | Show DCH package, PSL and report-template status |
 | `/nzc:create-scratch-org` | Create a disposable, non-production scratch org pre-licensed for Net Zero Cloud |
 | `/nzc:getting-started` | Interactive onboarding |
@@ -161,3 +163,5 @@ Committed reference/seed data (`data/reference/`) must reflect real, sourced emi
 - `knowledge/setup-order.md` — prose walkthrough of the dependency-ordered setup sequence
 - `documentation/README.md` — curated links into the official Net Zero Cloud Developer Guide (source of truth; no PDF, no personal paths)
 - https://developer.salesforce.com/docs/atlas.en-us.netzero_cloud_dev_guide.meta/netzero_cloud_dev_guide/netzero_cloud_std_objects_intro.htm — Net Zero Cloud Developer Guide: Standard Objects
+
+- **MUST DO, every action:** @.claude/rules/llm-wiki.md

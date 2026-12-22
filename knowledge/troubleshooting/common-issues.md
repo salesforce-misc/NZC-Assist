@@ -14,5 +14,9 @@
 | A write command aborts asking for confirmation against an org you expected to be a sandbox | The connected org is production-type (`isSandbox:false`) — the plugin refuses destructive/bulk writes by default | Confirm explicitly if this is intentional, or connect to a sandbox/scratch org instead |
 | SOQL against a record type, `*Config`, or settings value returns nothing or errors | These are metadata/Tooling API entities, not queryable via plain `run_soql` | Use `deploy_metadata`/`retrieve_metadata` or the Tooling API path instead — see `CLAUDE.md` § "Tooling-API / metadata entities" |
 | A previously-working SOQL query or CSV header suddenly errors after a Salesforce release upgrade | Net Zero Cloud object/field API names drifted across releases | Re-run `describe_sobject` against the current org before trusting any name in this knowledge base |
+| Forecasting Grid is empty / no active `AdvAcctForecastSetPartner` | The Initialize DPE job failed or never ran (or the partner is Inactive) | Check the job in Workflow Services; rerun Initialize for exactly one account, then Calculate (`/nzc:setup-forecasting`) |
+| Forecast values are empty or zero after Calculate | No previous-year `AnnualEmssnInventory`, or no business metrics for the previous/future years | Create the inventory (`/nzc:build-annual-inventory`) and load metrics in `EmissionsForecastFact`, then rerun Calculate |
+| Forecast DPE job fails with "Recipe failed" | Known job-definition issue | Clone the job definition and run the clone |
+| Metrics entered but ignored | They were entered on an aggregate activity (e.g. "All Emissions", "Scope 1") | Enter metrics on non-aggregate activities only; query `EmissionsActivity` rather than assuming the list |
 
 See also `knowledge/setup-order.md` for *why* these dependencies exist, and `knowledge/validation-rules/*.yaml` for the automated checks that catch most of the rows above before they reach a user.

@@ -77,4 +77,5 @@ Use the Net Zero Cloud MCP tools most relevant to planning and readiness:
 - Treating Scope 3 procurement and Scope 3 travel as having separate footprint objects — they share `Scope3CrbnFtprnt`.
 - Misaligned `InflationRate` years against procurement item years — silently skews normalized spend rather than erroring.
 - Trusting a cached object/field name across releases — always confirm via `describe_sobject` before finalizing a scoping decision that depends on a specific field.
+- Treating Emissions Forecasting as plain config: it needs the previous year's inventory and metrics, and its two settings flags are one-way (`/nzc:setup-forecasting`, `nzc-emissions-forecasting`).
 - Running `/nzc:scaffold-sample-data` at volume against a production-type org without explicit confirmation.

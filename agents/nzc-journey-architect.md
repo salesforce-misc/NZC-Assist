@@ -56,6 +56,7 @@ Walk `JOURNEY_MAP.md` Part 2 in order, delegating each phase:
 4. **Reference/factor data** → `/nzc:load-reference-data` (owner: `nzc-data-architect`)
 5. **Domain data** (per in-scope domain) → the matching `/nzc:configure-*` command, or `/nzc:scaffold-sample-data` for a full hybrid build (owner: `nzc-data-architect` / `nzc-sdet`)
 6. **Annual inventory + footprints** → `/nzc:build-annual-inventory` → `/nzc:calculate-footprints` (owner: `nzc-data-architect`)
+6b. **Emissions forecasting** (optional, after step 6) → `/nzc:setup-forecasting` (owner: `nzc-data-architect`; skill `nzc-emissions-forecasting`)
 7. **Validation** → `/nzc:audit all` (owner: `nzc-consultant` for go-live sign-off)
 
 ## Hand-offs

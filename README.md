@@ -46,6 +46,10 @@ Then in Claude Code:
 - `knowledge/data-model.md` / `knowledge/setup-order.md` — the reference → source → energy use → footprint → inventory pipeline, in prose
 - `documentation/` — curated links into the official Net Zero Cloud Developer Guide (source of truth; no PDFs, no personal paths)
 
+## Emissions Forecasting
+
+`/nzc:setup-forecasting` walks PSLs, the opt-in (one-way) forecast settings flags, forecast set, DPE copies and prerequisite data; `audit_nzc_config group=forecasting` validates the result. DPE jobs are run from Setup, not by the plugin. See the `nzc-emissions-forecasting` skill.
+
 ## Disclosure & Compliance Hub (DCH)
 
 `/nzc:setup-dch` installs and configures DCH on a Net Zero Cloud org: the OmniStudio + DocGen foundation, then the GRI, ESRS, CDP and SASB framework packages with their Word report templates. Use a scratch org built with `create_scratch_org` and `definitionFile: "dch"`. The optional DocGen sample packs need the `vlocity` CLI (`npm install -g vlocity`); without it that step is skipped. Content is derived from an internal DCH setup project — see `metadata/dch/NOTICE.md`.
