@@ -38,9 +38,9 @@ Key `EmissionsForecastFact` fields: `AccountId`, `EmissionsActivityId`, `PeriodI
 ## Setup order (what `/nzc:setup-forecasting` walks through)
 
 1. NZC license gate, then PSLs, then permission sets (see PSL table below).
-2. Settings flags `enableSCEmssnsForecasting` ("Manage Carbon Emissions Forecast") and `enableSCTargetSetting` ("Manage Emissions Target"), deployed from `metadata/settings-forecasting/` only after an explicit confirm. **One-way**; assume no clean off path. The UI-label to field mapping is inferred from the field names, so confirm it in Setup after deploying.
+2. Settings flags `enableSCEmssnsForecasting` ("Manage Carbon Emissions Forecast") and `enableSCTargetSetting` ("Manage Emissions Target"), deployed from `metadata/settings-forecasting/` only after an explicit confirm. **One-way**; assume no clean off path. The Metadata API reference for `IndustriesSettings` (API 54.0+) describes these fields as "Manage Carbon Emissions Forecast" and "Manage Emissions Target". Carbon credit allocation is a third flag, `enableSCCarbonCreditAlloc` (API 56.0+), not in the opt-in manifest: add it only if the user wants carbon credits.
 3. Setup > Advanced Account Forecasting: activate the sample forecast set and review the period group (Type, Display Duration, Start Period are on `AdvAccountForecastPeriod` / `AdvAcctForecastPeriodGroup`).
-4. Copy and activate the three DPE templates: Initialize, Calculate, Reinitialize. Copies are the only thing SOQL sees (`IsTemplate = false`); the managed templates were not returned by SOQL.
+4. Copy and activate the three DPE templates: Initialize, Calculate, Reinitialize. Only copies are visible to SOQL (`IsTemplate = false`); the managed templates return no rows, so their presence cannot be checked by query.
 5. Prerequisite data: an `AnnualEmssnInventory` for the **previous** year, and business metrics in `EmissionsForecastFact` for the previous year and every future year, non-aggregate activities only.
 6. Run Initialize for exactly **one** account and the forecast set name, then Calculate. This creates the `AdvAcctForecastSetPartner` (`Status = Active`) that opens the Forecasting Grid.
 7. Optional: science-based targets, carbon credits, the CRM Analytics Climate Action dashboard (manual check: CRM Analytics "Allow null measure handling in datasets" is unconfirmed).
@@ -67,6 +67,10 @@ Verified on AF9; resolve names per org with `list_permission_sets`, never hardco
 - A copy of the forecast set must keep `ForecastFactObjectName = EmissionsForecastFact`, or the TCRM dashboards break. The org also ships `DefaultForecastSet` on `AdvAccountForecastFact`; filter on the fact object when checking.
 - `AdvAcctForecastSetPartner` rows can be Inactive from older runs; only an Active one opens the grid.
 
+## Business metrics
+
+`Revenue`, `Headcount`, `TotalFloorArea` and `ProcurementSpend` are createable/updateable fields on `EmissionsForecastFact` itself; there is no separate metrics object. Creating a row requires `Name`, `AccountId` and `PeriodId`. On AF9 the 1,452 existing rows were created per Account x Activity x Period with an `AdvAcctForecastSetPartnerId` and had all four metric fields empty, so the Initialize job creates the rows and metrics are then populated on them. Whether metrics may be loaded before Initialize is unconfirmed; the safe order is Initialize, load metrics, Calculate. Never invent metric values.
+
 ## Troubleshooting
 
 | Symptom | Likely cause |
@@ -79,9 +83,9 @@ Verified on AF9; resolve names per org with `list_permission_sets`, never hardco
 
 ## Tools to use
 
-`describe_sobject` · `run_soql` · `list_permission_sets` · `assign_permset_license` · `assign_permset` · `deploy_metadata` (dry run first) · `bulk_upsert_records` into `EmissionsForecastFact` (confirm fields with `describe_sobject` first; the UI is the documented path) · `audit_nzc_config group=forecasting`
+`describe_sobject` · `run_soql` · `list_permission_sets` · `assign_permset_license` · `assign_permset` · `deploy_metadata` (dry run first) · `bulk_upsert_records` on `EmissionsForecastFact` (see Business metrics below) · `audit_nzc_config group=forecasting`
 
-No tool runs the DPE jobs; use Setup > Workflow Services.
+No plugin tool runs the DPE jobs; use Setup > Workflow Services. The org does expose standard invocable actions `calculateAdvancedAccountForecast` (inputs `forecastSetId`, optional `accountId`), `updateAdvancedAccountForecastSetPartner`, `recalculateForecast` and `massUpdateAdvAccountForecast`. They are Advanced Account Forecasting actions; it is **not confirmed** that they replace the Net Zero Initialize/Calculate jobs, and none has been executed, so do not substitute them.
 
 ## See also
 

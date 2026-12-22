@@ -76,10 +76,15 @@ export async function listPermissionSets(): Promise<{
     "SELECT Id, DeveloperName, MasterLabel, TotalLicenses, UsedLicenses FROM PermissionSetLicense ORDER BY MasterLabel"
   )) as SoqlResult<PermissionSetLicenseRow>;
   const psResult = (await cli.runSoql(
-    "SELECT Id, Name, Label, License.DeveloperName FROM PermissionSet ORDER BY Label"
-  )) as SoqlResult<PermissionSetRow>;
+    // License.DeveloperName is invalid on PermissionSet (License resolves to a Name entity), so join on LicenseId.
+    "SELECT Id, Name, Label, LicenseId FROM PermissionSet ORDER BY Label"
+  )) as SoqlResult<PermissionSetRow & { LicenseId?: string | null }>;
+  const pslById = new Map((pslResult.records ?? []).map((p) => [p.Id, p.DeveloperName]));
   return {
     permissionSetLicenses: pslResult.records ?? [],
-    permissionSets: psResult.records ?? [],
+    permissionSets: (psResult.records ?? []).map(({ LicenseId, ...ps }) => ({
+      ...ps,
+      License: LicenseId && pslById.has(LicenseId) ? { DeveloperName: pslById.get(LicenseId)! } : null,
+    })),
   };
 }
